@@ -12,6 +12,10 @@ class JsvalidateCommand(sublime_plugin.TextCommand):
     cmd = settings.get('esvalidate', 'esvalidate')
 
     filepath = self.view.file_name()
+    if not filepath:
+      sublime.status_message("Save the file before running JSValidate.")
+      return
+
     args = {
       "cmd": [
         cmd,
